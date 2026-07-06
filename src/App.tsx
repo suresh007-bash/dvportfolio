@@ -1,14 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import profilePhoto from './profile-photo.jpeg'
 import {
   FaBriefcase,
   FaGraduationCap,
   FaEnvelope,
   FaMapMarkerAlt,
+  FaGithub,
+  FaWhatsapp,
   FaLinkedin,
-  FaGithub
+  FaExternalLinkAlt
 } from 'react-icons/fa'
-import { SiPython, SiMysql, SiDocker } from 'react-icons/si'
+import { SiPython, SiMysql, SiDocker, SiPowerbi, SiGit } from 'react-icons/si'
+import { TbBrandExcel } from 'react-icons/tb'
+import ScrollStack, { ScrollStackItem } from './ScrollStack'
+import LightRays from './LightRays'
 
 const profile = {
   name: 'Dhivya Varshini D',
@@ -19,8 +24,8 @@ const profile = {
   summary:
     'Aspiring Business Analyst and Computer Science Engineering student with knowledge of data analysis, problem-solving, and software development. Passionate about transforming data into actionable insights and supporting business decisions through analytical thinking and technology-driven solutions.',
   socials: [
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/dhivya-varshini-d-a7a60128a/' },
-    { label: 'GitHub', url: 'https://github.com/Dhivya-Varshini-D' }
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/dhivya-varshini-d-a7a60128a/', icon: <FaLinkedin /> },
+    { label: 'GitHub', url: 'https://github.com/Dhivya-Varshini-D', icon: <FaGithub /> }
   ]
 }
 
@@ -34,11 +39,11 @@ const skills = [
 
 const certifications = [
   {
-    title: 'Business Analytics - Internshala',
+    title: 'Business Analytics – Internshala',
     description: 'Completed a focused training program in business analytics and data-driven decision making.'
   },
   {
-    title: 'Database Management System - Infosys Springboard',
+    title: 'Database Management System – Infosys Springboard',
     description: 'Learned relational database concepts, SQL queries, and data modeling techniques.'
   }
 ]
@@ -47,65 +52,78 @@ const projects = [
   {
     title: 'Image-Based Traffic Condition Classification',
     description:
-      'Built a traffic scene classification system using feature engineering, deep feature extraction (MobileNetV2), and Random Forest to detect accident, dense traffic, fire, and sparse traffic conditions.'
+      'Built a traffic scene classification system using feature engineering, deep feature extraction (MobileNetV2), and Random Forest to detect accident, dense traffic, fire, and sparse traffic conditions.',
+    tags: ['Python', 'MobileNetV2', 'Random Forest', 'ML'],
+    accent: 'violet'
   },
   {
     title: 'ReferShelf – Educational Resource Sharing Platform',
     description:
-      'Developed a MERN stack platform for users to share, explore, rate, and comment on educational resources.'
+      'Developed a MERN stack platform for users to share, explore, rate, and comment on educational resources.',
+    tags: ['MongoDB', 'Express', 'React', 'Node.js'],
+    accent: 'blue'
   },
   {
     title: 'Codebase Explorer (Ongoing)',
     description:
-      'Building a static analysis-driven platform for Python codebases to analyze structure, dependencies, and architecture without relying on LLMs.'
+      'Building a static analysis-driven platform for Python codebases to analyze structure, dependencies, and architecture without relying on LLMs.',
+    tags: ['Python', 'AST', 'Static Analysis', 'Architecture'],
+    accent: 'emerald'
   }
 ]
 
 const education = [
   {
-    degree: 'Bachelor of Engineering – Computer Science and Engineering',
+    degree: 'B.E – Computer Science and Engineering',
     school: 'National Engineering College, Kovilpatti',
     date: '2023 – 2027',
     details: 'Specialization: Business Analytics'
   },
   {
     degree: 'HSC',
-    school: 'Sri Jayendra Swamigal Silver Jubilee Matric Higher Secondary School, Tirunelveli',
+    school: 'Sri Jayendra Swamigal Silver Jubilee Matric HSS, Tirunelveli',
     date: '2022 – 2023',
-    details: 'Percentage: 79.33%, Cut-off: 149'
+    details: 'Percentage: 79.33% · Cut-off: 149'
   },
   {
     degree: 'SSLC',
-    school: 'A.U.P.E.T Chinmaya Vidyalaya Matric Higher Secondary School, Tirunelveli',
+    school: 'A.U.P.E.T Chinmaya Vidyalaya Matric HSS, Tirunelveli',
     date: '2020 – 2021',
     details: 'Result: Pass'
   }
 ]
 
 const interests = [
-  'Excel',
-  'SQL',
-  'Power BI',
-  'Python',
-  'C/C++',
-  'ETL',
-  'Data Cleaning',
-  'Data Visualization',
-  'Machine Learning',
-  'Git/GitHub',
-  'Docker'
+  'Excel', 'SQL', 'Power BI', 'Python', 'C/C++',
+  'ETL', 'Data Cleaning', 'Data Visualization',
+  'Machine Learning', 'Git/GitHub', 'Docker'
 ]
 
 const extracurricular = [
   'Active NSS Volunteer participating in community service activities and special camp programs.'
 ]
 
+const WHATSAPP_URL =
+  'https://wa.me/917871529235?text=Hi%20Dhivya!%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect.'
+
 function App() {
   const [mounted, setMounted] = useState(false)
+  const scrollProgressRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const timeout = window.setTimeout(() => setMounted(true), 80)
 
+    /* Scroll progress bar */
+    const onScroll = () => {
+      const el = scrollProgressRef.current
+      if (!el) return
+      const scrolled = window.scrollY
+      const total = document.documentElement.scrollHeight - window.innerHeight
+      el.style.width = total > 0 ? `${(scrolled / total) * 100}%` : '0%'
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    /* Reveal on scroll */
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -115,33 +133,65 @@ function App() {
           }
         })
       },
-      {
-        threshold: 0.18
-      }
+      { threshold: 0.15 }
     )
-
-    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element))
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
 
     return () => {
       window.clearTimeout(timeout)
+      window.removeEventListener('scroll', onScroll)
       observer.disconnect()
     }
   }, [])
 
   return (
     <div className={`page-shell ${mounted ? 'page-shell--mounted' : ''}`}>
+      {/* ── Dynamic Ambient Background ── */}
+      <div className="fixed-background">
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#4f7dff"
+          raysSpeed={1.0}
+          lightSpread={1.5}
+          rayLength={2.5}
+          followMouse={true}
+          mouseInfluence={0.15}
+          className="ambient-rays"
+        />
+      </div>
+
+      {/* ── Scroll progress ── */}
+      <div className="scroll-progress" ref={scrollProgressRef} aria-hidden="true" />
+
+      {/* ── Background orbs ── */}
+      <div className="bg-orb bg-orb--1" aria-hidden="true" />
+      <div className="bg-orb bg-orb--2" aria-hidden="true" />
+      <div className="bg-orb bg-orb--3" aria-hidden="true" />
+
+      {/* ════════════════════════════════
+          HERO
+      ════════════════════════════════ */}
       <div className="hero-panel">
         <div className="hero-copy reveal">
-          <p className="eyebrow">Career Objective</p>
-          <h1>{profile.name}</h1>
-          <h2>{profile.title}</h2>
+          <p className="eyebrow">
+            <span className="eyebrow-dot" />
+            Career Objective
+          </p>
+          <h1 className="gradient-heading">{profile.name}</h1>
+          <h2 className="hero-subtitle">{profile.title}</h2>
           <p className="hero-text">{profile.summary}</p>
           <div className="hero-actions reveal">
             <a className="button button--primary" href="#contact">
               Contact Me
             </a>
-            <a className="button button--secondary" href="#resume">
-              View Resume
+            <a
+              className="button button--whatsapp"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FaWhatsapp />
+              WhatsApp
             </a>
           </div>
           <div className="hero-details reveal">
@@ -152,45 +202,45 @@ function App() {
               <FaEnvelope /> {profile.email}
             </span>
           </div>
+          <div className="social-row reveal">
+            {profile.socials.map((s) => (
+              <a key={s.label} href={s.url} className="social-link" target="_blank" rel="noreferrer">
+                {s.icon}
+                <span>{s.label}</span>
+              </a>
+            ))}
+          </div>
         </div>
+
         <div className="profile-card reveal">
           <div className="profile-image" aria-hidden="true">
             <img src={profilePhoto} alt="Dhivya Varshini D" className="profile-photo" />
+            <div className="profile-ring" aria-hidden="true" />
           </div>
           <div className="profile-info">
             <h3>Profile Overview</h3>
             <p>{profile.summary}</p>
-            <div className="profile-contact">
-              <div>
-                <strong>Email</strong>
-                <span>{profile.email}</span>
-              </div>
-              <div>
-                <strong>Phone</strong>
-                <span>{profile.phone}</span>
-              </div>
-            </div>
-            <div className="profile-socials">
-              {profile.socials.map((social) => (
-                <a key={social.label} href={social.url} target="_blank" rel="noreferrer">
-                  {social.label}
-                </a>
-              ))}
-            </div>
           </div>
         </div>
       </div>
 
+      {/* ════════════════════════════════
+          RESUME
+      ════════════════════════════════ */}
       <section className="section resume reveal" id="resume">
         <div className="section-header reveal">
-          <span>01</span>
+          <span className="section-num">01</span>
           <h2>Resume</h2>
+          <div className="section-line" />
         </div>
 
         <div className="resume-grid reveal">
           <div className="resume-block">
             <div className="resume-card">
-              <h3>Education</h3>
+              <h3>
+                <FaGraduationCap />
+                Education
+              </h3>
               {education.map((item) => (
                 <div key={item.degree} className="timeline-item">
                   <div className="timeline-date">{item.date}</div>
@@ -204,21 +254,11 @@ function App() {
             </div>
 
             <div className="resume-card">
-              <h3>Certifications</h3>
+              <h3>🏅 Certifications</h3>
               {certifications.map((cert) => (
                 <div key={cert.title} className="timeline-item">
                   <strong>{cert.title}</strong>
                   <p>{cert.description}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="resume-card">
-              <h3>Projects</h3>
-              {projects.map((project) => (
-                <div key={project.title} className="timeline-item">
-                  <strong>{project.title}</strong>
-                  <p>{project.description}</p>
                 </div>
               ))}
             </div>
@@ -253,7 +293,7 @@ function App() {
             </div>
 
             <div className="resume-card">
-              <h3>Extracurricular</h3>
+              <h3>🌱 Extracurricular</h3>
               {extracurricular.map((item) => (
                 <p key={item}>{item}</p>
               ))}
@@ -262,21 +302,50 @@ function App() {
         </div>
       </section>
 
-      <section className="section contact reveal" id="contact">
+      {/* ════════════════════════════════
+          FEATURED PROJECTS — full-page ScrollStack
+      ════════════════════════════════ */}
+      <section className="section projects-scroll" id="projects">
         <div className="section-header reveal">
-          <span>02</span>
-          <h2>Contact</h2>
+          <span className="section-num">02</span>
+          <h2>Featured Projects</h2>
+          <div className="section-line" />
         </div>
-        <div className="contact-panel reveal">
-          <div>
-            <p>Seeking internship and placement opportunities in business analytics and data-driven roles.</p>
-            <p>Connect to discuss analytics projects, business intelligence, or visualization work.</p>
-          </div>
-          <a href={`mailto:${profile.email}`} className="button button--primary">
-            {profile.email}
-          </a>
-        </div>
+        <p className="projects-hint reveal">Scroll to explore ↓</p>
+
+        <ScrollStack
+          useWindowScroll={true}
+          className="full-page-mode"
+          itemDistance={180}
+          itemScale={0.03}
+          itemStackDistance={30}
+          stackPosition="18%"
+          scaleEndPosition="8%"
+          baseScale={0.91}
+          blurAmount={0.4}
+        >
+          {projects.map((project, idx) => (
+            <ScrollStackItem
+              key={project.title}
+              itemClassName={`project-stack-card project-stack-card--${project.accent}`}
+            >
+              <div className="project-card-inner">
+                <span className="project-index">0{idx + 1}</span>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="project-tag-row">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="project-tech-tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </ScrollStackItem>
+          ))}
+        </ScrollStack>
       </section>
+
+
+
     </div>
   )
 }

@@ -1,0 +1,229 @@
+/* ═══════════════════════════════════════════════
+   FULL-PAGE MODE  (useWindowScroll = true)
+   The scroller becomes invisible — the page itself
+   provides the scroll context.
+═══════════════════════════════════════════════ */
+.full-page-mode {
+  overflow: visible !important;
+  height: auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.full-page-mode .scroll-stack-inner {
+  padding: 4vh 0 30vh;
+  max-width: 100%;
+}
+
+/* ═══════════════════════════════════════════════
+   CARD BASE
+═══════════════════════════════════════════════ */
+.scroll-stack-card {
+  transform-origin: top center;
+  will-change: transform, filter;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  min-height: 380px;
+  width: 100%;
+  margin: 30px 0;
+  padding: 0;
+  border-radius: 28px;
+  box-sizing: border-box;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  position: relative;
+  overflow: hidden;
+  background: rgba(16, 20, 31, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.4),
+    0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ───────────────────────────────────────────────
+   Per-card accent top bar + subtle background tint
+─────────────────────────────────────────────── */
+.project-card-inner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 28px 28px 0 0;
+  z-index: 1;
+}
+
+/* violet */
+.project-stack-card--violet {
+  background: linear-gradient(145deg, rgba(16, 20, 31, 0.7) 60%, rgba(99, 102, 241, 0.08) 100%);
+}
+.project-stack-card--violet .project-card-inner::before {
+  background: linear-gradient(90deg, #5661ff, #818cf8);
+}
+.project-stack-card--violet .project-index {
+  background: rgba(99, 102, 241, 0.1);
+  color: #a5b4fc;
+  border-color: rgba(99, 102, 241, 0.2);
+}
+.project-stack-card--violet .project-tech-tag {
+  background: rgba(99, 102, 241, 0.1);
+  color: #a5b4fc;
+}
+
+/* blue */
+.project-stack-card--blue {
+  background: linear-gradient(145deg, rgba(16, 20, 31, 0.7) 60%, rgba(56, 149, 255, 0.08) 100%);
+}
+.project-stack-card--blue .project-card-inner::before {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+.project-stack-card--blue .project-index {
+  background: rgba(59, 130, 246, 0.1);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.2);
+}
+.project-stack-card--blue .project-tech-tag {
+  background: rgba(59, 130, 246, 0.1);
+  color: #93c5fd;
+}
+
+/* emerald */
+.project-stack-card--emerald {
+  background: linear-gradient(145deg, rgba(16, 20, 31, 0.7) 60%, rgba(16, 185, 129, 0.08) 100%);
+}
+.project-stack-card--emerald .project-card-inner::before {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+.project-stack-card--emerald .project-index {
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.2);
+}
+.project-stack-card--emerald .project-tech-tag {
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+}
+
+/* ═══════════════════════════════════════════════
+   CARD INNER LAYOUT
+═══════════════════════════════════════════════ */
+.project-card-inner {
+  padding: 3rem 3rem 2.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+}
+
+/* index badge */
+.project-index {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  width: fit-content;
+  border: 1px solid transparent;
+}
+
+/* heading */
+.scroll-stack-card h3 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #f1f5f9;
+  letter-spacing: -0.02em;
+}
+
+/* body text */
+.scroll-stack-card p {
+  margin: 0;
+  color: #94a3b8;
+  line-height: 1.75;
+  font-size: 1rem;
+  flex: 1;
+}
+
+/* tech tag row */
+.project-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.5rem;
+}
+
+.project-tech-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  transition: transform 0.2s ease;
+}
+
+.project-tech-tag:hover {
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════
+   END SPACER
+═══════════════════════════════════════════════ */
+.scroll-stack-end {
+  width: 100%;
+  height: 1px;
+}
+
+/* ═══════════════════════════════════════════════
+   CONTAINED MODE (fallback / non-window-scroll)
+═══════════════════════════════════════════════ */
+.scroll-stack-scroller:not(.full-page-mode) {
+  position: relative;
+  width: 100%;
+  height: 680px;
+  overflow-y: auto;
+  overflow-x: visible;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  will-change: scroll-position;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: transparent;
+}
+
+.scroll-stack-scroller:not(.full-page-mode) .scroll-stack-inner {
+  padding: 20vh 2.5rem 52rem;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .scroll-stack-card {
+    border-radius: 20px;
+    min-height: 300px;
+  }
+
+  .project-card-inner {
+    padding: 2rem 1.75rem;
+  }
+
+  .scroll-stack-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .full-page-mode .scroll-stack-inner {
+    padding: 3vh 0 20vh;
+  }
+}
